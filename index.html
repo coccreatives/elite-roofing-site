@@ -1,0 +1,1126 @@
+<!-- ============================================================
+  ELITE ROOFING — Roofing Replacement Landing Page
+  Figma → Elementor HTML widget · self-contained (HTML + CSS + JS)
+
+  IMAGE SLOTS (temporary Figma URLs — expire in ~7 days).
+  Search for the marker and swap src to your WP media library URL:
+    [IMG hero-bg]        hero background photo
+    [IMG about-roof]     about section house photo
+    [IMG process-bg]     process section aerial photo
+    [IMG service-1..3]   services isometric illustrations
+    [IMG projects-pair]  two project photos (one image, cropped halves)
+    [IMG project-wide]   full-width project photo
+    [IMG financing-bg]   financing background photo
+    [IMG avatar]         testimonial avatar
+    [IMG logo]           nav logo mark
+    [IMG logo-footer]    footer logo mark
+    [IMG arrow]          white arrow-right icon (buttons)
+    [IMG cursor]         cursor icon on nav CTA
+    [IMG hero-glow]      glow ellipse behind hero title
+============================================================ -->
+
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Istok+Web:wght@400;700&family=Noto+Sans+Thai:wght@400&display=swap" rel="stylesheet">
+
+<style>
+.rl-page, .rl-page *, .rl-page *::before, .rl-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.rl-page {
+  --c-dark: #110000;
+  --c-primary: #FC3E01;
+  --c-primary-hover: #E23701;
+  --c-border: #4C4C4C;
+  --c-card: #1A1A1A;
+  --c-muted: #CCCCCC;
+  --c-dim: #999999;
+  --c-bar: #CB3518;
+  --font-body: 'Inter', sans-serif;
+  --font-eyebrow: 'Istok Web', sans-serif;
+  --pad-h: 17px;
+  --pad-v: 56px;
+  font-family: var(--font-body);
+  background: var(--c-dark);
+  color: #fff;
+  overflow-x: clip; /* 'clip' (not 'hidden') so position:sticky keeps working inside */
+  line-height: 1.54;
+}
+@media (min-width: 768px)  { .rl-page { --pad-h: 40px; --pad-v: 88px; } }
+@media (min-width: 1024px) { .rl-page { --pad-h: 81px; --pad-v: 120px; } }
+
+.rl-page img { max-width: 100%; }
+.rl-page a { text-decoration: none; color: inherit; }
+
+.rl-section { padding: var(--pad-v) var(--pad-h); }
+
+/* ===== Eyebrow ===== */
+.rl-eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin: 0 0 36px;
+}
+
+/* ===== Headings ===== */
+.rl-h-xl {
+  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.rl-h-lg {
+  font-weight: 600;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+/* ===== Buttons ===== */
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 12px 19px;
+  background: var(--c-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.rl-btn img { width: 24px; height: 24px; transition: transform 0.2s ease; }
+.rl-btn:hover { background: var(--c-primary-hover); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(252,62,1,0.35); }
+.rl-btn:hover img { transform: translateX(3px); }
+.rl-btn:active { transform: translateY(0); box-shadow: none; }
+
+/* ===== Entrance animations ===== */
+.rl-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.rl-animate.is-visible { opacity: 1; transform: translateY(0); }
+.rl-animate--left  { transform: translateX(-32px); }
+.rl-animate--right { transform: translateX(32px); }
+.rl-animate--left.is-visible, .rl-animate--right.is-visible { transform: translateX(0); }
+.rl-animate--scale { transform: scale(0.96) translateY(12px); }
+.rl-animate--scale.is-visible { transform: scale(1) translateY(0); }
+.rl-d1 { transition-delay: 0.08s; }
+.rl-d2 { transition-delay: 0.16s; }
+.rl-d3 { transition-delay: 0.24s; }
+@media (prefers-reduced-motion: reduce) {
+  .rl-animate, .rl-animate.is-visible { opacity: 1; transform: none; transition: none; }
+  .rl-marquee-track { animation: none !important; }
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.rl-hero {
+  position: relative;
+  min-height: 640px;
+  height: 100vh;
+  height: 100svh;
+  background: var(--c-dark);
+  overflow: hidden;
+}
+.rl-hero-bg { position: absolute; inset: 0; }
+.rl-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.rl-hero-tint { position: absolute; inset: 0; background: rgba(30,146,255,0.04); }
+
+/* Nav */
+.rl-nav {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1280px, calc(100% - 34px));
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+.rl-brand { display: inline-flex; align-items: center; gap: 9px; }
+.rl-brand img { width: auto; height: 34px; }
+.rl-brand span {
+  font-family: 'Noto Sans Thai', var(--font-body);
+  font-size: 22px;
+  color: #000;
+}
+.rl-menu { display: flex; align-items: center; gap: 48px; padding: 10px 18px; }
+.rl-menu a {
+  font-size: 16.5px;
+  color: #000;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.rl-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 100%; height: 2px;
+  background: var(--c-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.rl-menu a:hover { color: var(--c-primary); }
+.rl-menu a:hover::after { transform: scaleX(1); }
+.rl-nav-cta-wrap { position: relative; }
+.rl-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  background: var(--c-primary);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 8px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.rl-nav-cta:hover { background: var(--c-primary-hover); transform: translateY(-1px); }
+.rl-nav-cursor {
+  position: absolute;
+  top: -7px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.rl-nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.rl-nav-toggle span { display: block; width: 24px; height: 2px; background: #000; transition: transform 0.25s ease, opacity 0.25s ease; }
+
+/* Hero centre */
+.rl-hero-center {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: min(964px, calc(100% - 34px));
+  text-align: center;
+  z-index: 10;
+}
+.rl-hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  transform: translate(-50%, -50%);
+  width: 145%;
+  max-width: none;
+  pointer-events: none;
+  z-index: -1;
+}
+.rl-hero-title {
+  font-weight: 700;
+  font-size: clamp(52px, 11.8vw, 172px);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: #fff;
+  white-space: nowrap;
+}
+.rl-hero-sub {
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  max-width: 505px;
+}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.rl-about { border-bottom: 1px solid var(--c-border); }
+.rl-about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .rl-about-grid { grid-template-columns: 540fr 579fr; gap: clamp(64px, 11vw, 158px); }
+}
+.rl-about-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+.rl-about-copy .rl-eyebrow { margin: 0; }
+.rl-about-copy .rl-lead { font-size: 18px; font-weight: 500; color: #fff; max-width: 505px; }
+.rl-about-img { border-radius: 8px; overflow: hidden; }
+.rl-about-img img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 579/550; display: block; transition: transform 0.5s ease; }
+.rl-about-img:hover img { transform: scale(1.03); }
+
+/* ============================================================
+   STATS
+============================================================ */
+.rl-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 24px;
+  padding: 60px var(--pad-h);
+}
+@media (min-width: 768px) { .rl-stats { grid-template-columns: repeat(4, 1fr); } }
+.rl-stat { display: flex; flex-direction: column; gap: 16px; }
+.rl-stat-num { font-weight: 600; font-size: clamp(32px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.04em; }
+.rl-stat-label { font-family: var(--font-eyebrow); font-size: 14px; color: #fff; }
+
+/* ============================================================
+   PROCESS — sticky 100vh stage with scroll-scrubbed video.
+   The outer wrapper is 400vh tall; the inner stage sticks to the
+   viewport while the scroll distance drives video time + progress.
+============================================================ */
+.rl-process-scroll {
+  position: relative;
+  height: 400vh;
+}
+.rl-process {
+  position: sticky;
+  top: 0;
+  min-height: 560px;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.rl-process-bg { position: absolute; inset: 0; }
+.rl-process-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rl-process-tint { position: absolute; inset: 0; background: rgba(77,56,55,0.36); }
+.rl-process-eyebrow {
+  position: absolute;
+  top: 80px;
+  left: var(--pad-h);
+  z-index: 5;
+  font-weight: 700;
+  margin: 0;
+}
+.rl-process-panel {
+  position: absolute;
+  left: var(--pad-h);
+  bottom: 64px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+  max-width: 540px;
+}
+.rl-process-panel p { font-size: 18px; font-weight: 500; max-width: 290px; }
+#rlStepTitle, #rlStepText { transition: opacity 0.22s ease, transform 0.22s ease; }
+.rl-step-swap #rlStepTitle, .rl-step-swap #rlStepText { opacity: 0; transform: translateY(10px); }
+.rl-progress { display: flex; gap: 3px; }
+.rl-progress span {
+  width: 7px;
+  height: 33px;
+  background: #fff;
+  transition: background 0.15s ease;
+}
+.rl-progress span.is-active { background: var(--c-bar); }
+
+/* ============================================================
+   SERVICES
+============================================================ */
+.rl-services-head { display: flex; flex-direction: column; gap: 36px; margin-bottom: 80px; }
+.rl-services-head .rl-eyebrow { margin: 0; }
+.rl-services-head .rl-h-lg { max-width: 1278px; }
+.rl-services-grid { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .rl-services-grid { grid-template-columns: repeat(3, 1fr); } }
+.rl-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  padding: 0 14px 40px;
+  text-align: left;
+  border-bottom: 1px solid var(--c-border);
+}
+@media (min-width: 768px) {
+  .rl-service-card { border-bottom: none; border-right: 1px solid var(--c-border); padding-bottom: 0; }
+  .rl-service-card:last-child { border-right: none; }
+}
+.rl-service-img { width: min(100%, 340px); aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rl-service-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s ease; }
+.rl-service-card:hover .rl-service-img img { transform: translateY(-6px) scale(1.02); }
+.rl-service-card h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; width: 100%; }
+.rl-service-card p { font-size: 16px; letter-spacing: -0.04em; color: var(--c-muted); width: 100%; line-height: normal; }
+
+/* ============================================================
+   PROJECTS
+============================================================ */
+.rl-projects-head { text-align: center; display: flex; flex-direction: column; gap: 36px; margin-bottom: 80px; }
+.rl-projects-head .rl-eyebrow { margin: 0; }
+.rl-projects-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 24px;
+  margin-bottom: 40px;
+}
+@media (min-width: 768px) { .rl-projects-row { grid-template-columns: 1fr 1fr; } }
+.rl-proj-card { display: flex; flex-direction: column; gap: 17px; }
+.rl-proj-img { position: relative; overflow: hidden; aspect-ratio: 628/550; }
+.rl-proj-img--wide { aspect-ratio: auto; height: clamp(300px, 42vw, 600px); }
+.rl-proj-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 0.5s ease; }
+.rl-proj-card:hover .rl-proj-img > img { transform: scale(1.04); }
+.rl-proj-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.rl-proj-title { display: flex; align-items: center; gap: 24px; font-size: 20px; letter-spacing: -0.04em; white-space: nowrap; }
+.rl-proj-title strong { font-weight: 500; line-height: 1.1; }
+.rl-proj-title span { color: var(--c-muted); font-weight: 400; }
+.rl-proj-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  background: var(--c-primary);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.rl-proj-arrow img { width: 24px; height: 24px; transition: transform 0.2s ease; }
+.rl-proj-arrow:hover { background: var(--c-primary-hover); transform: translateY(-2px); }
+.rl-proj-arrow:hover img { transform: translateX(3px); }
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+.rl-testimonials { padding-bottom: 40px; }
+.rl-testimonials-head { display: flex; flex-direction: column; gap: 36px; }
+.rl-testimonials-head .rl-eyebrow { margin: 0; }
+.rl-marquee {
+  overflow: hidden;
+  padding: 40px 0 var(--pad-v);
+}
+.rl-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rl-marquee 45s linear infinite;
+}
+.rl-marquee:hover .rl-marquee-track { animation-play-state: paused; }
+@keyframes rl-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.rl-tcard {
+  width: min(426px, 84vw);
+  flex: none;
+  min-height: 396px;
+  background: var(--c-card);
+  border-right: 1px solid var(--c-border);
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.rl-tcard-top { display: flex; flex-direction: column; gap: 17px; }
+.rl-tcard-top h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.rl-tcard-top p { font-size: 24px; letter-spacing: -0.04em; line-height: normal; color: var(--c-muted); }
+.rl-tcard-who { display: flex; align-items: center; gap: 17px; }
+.rl-tcard-who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.rl-tcard-name { display: flex; flex-direction: column; gap: 8px; }
+.rl-tcard-name strong { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.rl-tcard-name span { font-size: 16px; letter-spacing: -0.04em; color: var(--c-muted); line-height: normal; }
+
+/* ============================================================
+   FINANCING
+============================================================ */
+.rl-financing {
+  position: relative;
+  min-height: 480px;
+  height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rl-financing-bg { position: absolute; inset: 0; }
+.rl-financing-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
+.rl-financing-inner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+  padding: 0 var(--pad-h);
+  max-width: 1278px;
+}
+.rl-financing-inner .rl-eyebrow { margin: 0; }
+.rl-financing-sub { font-family: var(--font-eyebrow); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.4; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.rl-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: var(--pad-v) var(--pad-h);
+}
+@media (min-width: 1024px) {
+  .rl-footer { flex-direction: row; gap: clamp(80px, 12vw, 172px); padding-left: 60px; padding-right: 60px; }
+}
+.rl-footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+.rl-footer-brand img { width: auto; height: 44px; }
+.rl-footer-brand span { font-family: 'Noto Sans Thai', var(--font-body); font-size: 32px; color: #fff; line-height: 1.2; }
+.rl-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 32px;
+  flex: 1;
+}
+@media (min-width: 768px) { .rl-footer-cols { grid-template-columns: repeat(4, 1fr); } }
+.rl-footer-col { display: flex; flex-direction: column; gap: 16px; min-width: 96px; }
+.rl-footer-col h4 { font-size: 16px; font-weight: 600; text-transform: uppercase; line-height: 20px; }
+.rl-footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.rl-footer-col a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-dim);
+  transition: color 0.2s ease;
+}
+.rl-footer-col a:hover { color: #fff; }
+
+/* ============================================================
+   LEAD MODAL — "Get My Free Guide" popup
+============================================================ */
+.rl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9,4,4,0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.rl-modal-overlay.is-open { opacity: 1; pointer-events: auto; }
+.rl-modal {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 40px 32px;
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+}
+.rl-modal-overlay.is-open .rl-modal { transform: translateY(0) scale(1); }
+.rl-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--c-border);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.rl-modal-close:hover { background: var(--c-primary); border-color: var(--c-primary); transform: rotate(90deg); }
+.rl-modal-eyebrow { font-family: var(--font-eyebrow); font-size: 13px; letter-spacing: 0.04em; color: var(--c-primary); margin: 0 0 12px; }
+.rl-modal h3 { font-weight: 600; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.03em; color: #fff; margin: 0 0 12px; padding-right: 24px; }
+.rl-modal-sub { font-size: 15px; color: var(--c-muted); line-height: 1.5; margin: 0 0 28px; }
+.rl-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.rl-field label { font-size: 13px; font-weight: 600; color: var(--c-muted); }
+.rl-field input {
+  height: 48px;
+  padding: 0 14px;
+  background: #110000;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.rl-field input::placeholder { color: #6b6b6b; }
+.rl-field input:focus { outline: none; border-color: var(--c-primary); background: #180a05; }
+.rl-modal-form .rl-btn { width: 100%; margin-top: 8px; }
+.rl-modal-trust { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--c-border); }
+.rl-modal-trust span { font-size: 12.5px; color: var(--c-dim); display: inline-flex; align-items: center; gap: 6px; }
+.rl-modal-trust span::before { content: '\2713'; color: var(--c-primary); font-weight: 700; }
+.rl-modal-call { margin-top: 18px; font-size: 14px; color: var(--c-muted); text-align: center; }
+.rl-modal-call a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rl-modal-success { display: none; text-align: center; padding: 12px 0 4px; }
+.rl-modal-success.is-visible { display: block; }
+.rl-modal-success .rl-modal-success-icon {
+  width: 56px; height: 56px; margin: 0 auto 20px;
+  border-radius: 50%; background: var(--c-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: #fff;
+}
+.rl-modal.is-submitted > .rl-modal-form,
+.rl-modal.is-submitted > .rl-modal-eyebrow,
+.rl-modal.is-submitted > h3,
+.rl-modal.is-submitted > .rl-modal-sub { display: none; }
+body.rl-modal-lock { overflow: hidden; }
+
+/* ============================================================
+   MOBILE NAV
+============================================================ */
+@media (max-width: 900px) {
+  .rl-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  }
+  .rl-nav.is-open .rl-menu { display: flex; }
+  .rl-nav-toggle { display: flex; }
+  .rl-nav-cta-wrap { display: none; }
+  .rl-nav.is-open .rl-nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .rl-nav.is-open .rl-nav-toggle span:nth-child(2) { opacity: 0; }
+  .rl-nav.is-open .rl-nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .rl-hero-title { white-space: normal; }
+  .rl-process-panel { bottom: 48px; right: var(--pad-h); }
+  .rl-tcard-top p { font-size: 20px; }
+}
+</style>
+
+<div class="rl-page">
+
+  <!-- ================= HERO ================= -->
+  <section class="rl-hero">
+    <div class="rl-hero-bg">
+      <!-- [IMG hero-bg] -->
+      <img src="assets/hero.jpg" alt="Modern home extension with a quality roof, lit at dusk">
+      <div class="rl-hero-tint"></div>
+    </div>
+
+    <header class="rl-nav" id="rlNav">
+      <a class="rl-brand" href="#">
+        <!-- [IMG logo] -->
+        <img src="assets/logo-mark.png" alt="Elite Roofing logo">
+        <span>Elite Roofing</span>
+      </a>
+      <nav class="rl-menu">
+        <a href="#">Home</a>
+        <a href="#">Service</a>
+        <a href="#">Resources</a>
+        <a href="#">Blog</a>
+      </nav>
+      <div class="rl-nav-cta-wrap">
+        <a class="rl-nav-cta" href="tel:+447526332345">Contact Us</a>
+        <!-- [IMG cursor] -->
+        <img class="rl-nav-cursor" src="assets/cursor.svg" alt="">
+      </div>
+      <button class="rl-nav-toggle" id="rlNavToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="rl-hero-center">
+      <!-- [IMG hero-glow] -->
+      <img class="rl-hero-glow" src="assets/glow.svg" alt="" aria-hidden="true">
+      <h1 class="rl-hero-title rl-animate">ELITE</h1>
+      <p class="rl-hero-sub rl-animate rl-d1">Roofing specialists &amp; property maintenance for Manchester &amp; the North West. Fully insured, 20-year guarantee on new roofs.</p>
+      <a class="rl-btn rl-animate rl-d2" href="#" data-modal-open>
+        Get My Free Guide
+        <!-- [IMG arrow] -->
+        <img src="assets/arrow.svg" alt="">
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="rl-section rl-about">
+    <div class="rl-about-grid">
+      <div class="rl-about-copy rl-animate rl-animate--left">
+        <p class="rl-eyebrow">ABOUT ELITE ROOFING</p>
+        <h2 class="rl-h-lg">We&rsquo;re Committed To Roofing Excellence</h2>
+        <p class="rl-lead">Built on trust, backed by quality. We're dedicated to providing top-notch roofing services that exceed our customers' expectations. With years of hands-on experience, our team has honed their skills in delivering exceptional workmanship on every job, big or small.</p>
+        <a class="rl-btn" href="#" data-modal-open>
+          Get My Free Guide
+          <img src="assets/arrow.svg" alt="">
+        </a>
+      </div>
+      <div class="rl-about-img rl-animate rl-animate--right">
+        <!-- [IMG about-roof] -->
+        <img src="assets/about.jpg" alt="Large home with a freshly replaced roof">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="rl-stats">
+    <div class="rl-stat rl-animate"><p class="rl-stat-num">250+</p><p class="rl-stat-label">Roofs completed</p></div>
+    <div class="rl-stat rl-animate rl-d1"><p class="rl-stat-num">30+</p><p class="rl-stat-label">Years of roofing experience</p></div>
+    <div class="rl-stat rl-animate rl-d2"><p class="rl-stat-num">4.9★</p><p class="rl-stat-label">Customer satisfaction</p></div>
+    <div class="rl-stat rl-animate rl-d3"><p class="rl-stat-num">100%</p><p class="rl-stat-label">Quality workmanship</p></div>
+  </section>
+
+  <!-- ================= PROCESS (sticky scroll-scrub video) ================= -->
+  <section class="rl-process-scroll" id="rlProcessScroll">
+    <div class="rl-process">
+      <div class="rl-process-bg">
+        <!-- [VIDEO roofing-video] swap src to your WP media library URL after upload.
+             poster: [IMG process-bg] -->
+        <video id="rlProcessVideo"
+               src="assets/roofing-timelapse.mp4"
+               poster="assets/process-poster.jpg"
+               muted playsinline preload="auto"></video>
+        <div class="rl-process-tint"></div>
+      </div>
+      <p class="rl-eyebrow rl-process-eyebrow">THE PROCESS</p>
+      <div class="rl-process-panel rl-animate">
+        <h3 class="rl-h-lg" id="rlStepTitle">Tear-Off &amp; Deck</h3>
+        <p id="rlStepText">Week 1 - Old shingles and damaged decking come off first.</p>
+        <div class="rl-progress" id="rlProgress">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="rl-section rl-services">
+    <div class="rl-services-head">
+      <p class="rl-eyebrow rl-animate">OUR SERVICES</p>
+      <h2 class="rl-h-lg rl-animate rl-d1">From complete roof replacements to ongoing maintenance, repairs, waterproofing, and restoration, we deliver dependable roofing solutions designed around your home, your property, and its long term protection.</h2>
+    </div>
+    <div class="rl-services-grid">
+      <div class="rl-service-card rl-animate rl-animate--scale">
+        <!-- [IMG service-1] -->
+        <div class="rl-service-img"><img src="assets/service-1.png" alt="Roof replacement illustration"></div>
+        <h3>Roof Replacement</h3>
+        <p>Complete roof replacement built for long term protection, performance, and peace of mind.</p>
+      </div>
+      <div class="rl-service-card rl-animate rl-animate--scale rl-d1">
+        <!-- [IMG service-2] -->
+        <div class="rl-service-img"><img src="assets/service-2.png" alt="Maintenance and repair illustration"></div>
+        <h3>Maintenance &amp; Repair</h3>
+        <p>Keep your roof performing at its best with reliable repairs and proactive maintenance.</p>
+      </div>
+      <div class="rl-service-card rl-animate rl-animate--scale rl-d2">
+        <!-- [IMG service-3] -->
+        <div class="rl-service-img"><img src="assets/service-3.png" alt="Waterproofing illustration"></div>
+        <h3>Water proofing</h3>
+        <p>Protect your home from leaks and moisture with professional waterproofing solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="rl-section rl-projects">
+    <div class="rl-projects-head">
+      <p class="rl-eyebrow rl-animate">RECENT PROJECTS</p>
+      <h2 class="rl-h-xl rl-animate rl-d1">Showcasing Our<br>Signature Creations</h2>
+    </div>
+    <div class="rl-projects-row">
+      <div class="rl-proj-card rl-animate">
+        <div class="rl-proj-img">
+          <!-- [IMG project-1] embedded -->
+          <img src="assets/project-1.jpg" alt="Completed roof replacement project at dusk">
+        </div>
+        <div class="rl-proj-meta">
+          <p class="rl-proj-title"><strong>Roof Replacement</strong><span>2023</span></p>
+          <a class="rl-proj-arrow" href="#"><img src="assets/arrow.svg" alt="View project"></a>
+        </div>
+      </div>
+      <div class="rl-proj-card rl-animate rl-d1">
+        <div class="rl-proj-img">
+          <!-- [IMG project-2] embedded -->
+          <img src="assets/project-2.jpg" alt="Completed roof replacement project, white home with black roof">
+        </div>
+        <div class="rl-proj-meta">
+          <p class="rl-proj-title"><strong>Roof Replacement</strong><span>2023</span></p>
+          <a class="rl-proj-arrow" href="#"><img src="assets/arrow.svg" alt="View project"></a>
+        </div>
+      </div>
+    </div>
+    <div class="rl-proj-card rl-animate">
+      <div class="rl-proj-img rl-proj-img--wide">
+        <!-- [IMG project-wide] -->
+        <img src="assets/project-wide.jpg" alt="Completed roof replacement project, street view">
+      </div>
+      <div class="rl-proj-meta">
+        <p class="rl-proj-title"><strong>Roof Replacement</strong><span>2023</span></p>
+        <a class="rl-proj-arrow" href="#"><img src="assets/arrow.svg" alt="View project"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="rl-section rl-testimonials">
+    <div class="rl-testimonials-head">
+      <p class="rl-eyebrow rl-animate">TESTIMONIALS</p>
+      <h2 class="rl-h-xl rl-animate rl-d1">What Our Clients<br>Say About Our Services</h2>
+    </div>
+  </section>
+  <div class="rl-marquee">
+    <div class="rl-marquee-track" id="rlMarqueeTrack">
+      <!-- group 1 -->
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Full Re-Roof</h3>
+          <p>"They finished in two days and cleaned up everything after. I didn't expect that."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <!-- [IMG avatar] -->
+          <img src="assets/avatar-dana.jpg" alt="Dana M.">
+          <div class="rl-tcard-name"><strong>Dana M.</strong><span>Stockport, Manchester</span></div>
+        </div>
+      </div>
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Insurance Claim</h3>
+          <p>"The quote was the same number from start to finish. No surprises on the final bill."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <img src="assets/avatar-ray.jpg" alt="Ray T.">
+          <div class="rl-tcard-name"><strong>Ray T.</strong><span>Salford, Manchester</span></div>
+        </div>
+      </div>
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Storm Damage Repair</h3>
+          <p>"They walked me through every photo before we signed anything. Easiest decision I've made on the house."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <img src="assets/avatar-priya.jpg" alt="Priya K.">
+          <div class="rl-tcard-name"><strong>Priya K.</strong><span>Bolton, Greater Manchester</span></div>
+        </div>
+      </div>
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>New Construction</h3>
+          <p>"Straight answers from the first call to the last shingle. Exactly what they promised, on time."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <img src="assets/avatar-jake.jpg" alt="Jake H.">
+          <div class="rl-tcard-name"><strong>Jake H.</strong><span>Oldham, Greater Manchester</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FINANCING ================= -->
+  <section class="rl-financing">
+    <div class="rl-financing-bg">
+      <!-- [IMG financing-bg] -->
+      <img src="assets/financing.jpg" alt="Rooftops at sunset">
+    </div>
+    <div class="rl-financing-inner">
+      <p class="rl-eyebrow rl-animate">FINANCING</p>
+      <h2 class="rl-h-xl rl-animate rl-d1">A New Roof Shouldn&rsquo;t<br>Empty Your Savings</h2>
+      <p class="rl-financing-sub rl-animate rl-d2">We offer flexible financing with fast approval, low monthly payments,<br>and no penalty for paying early.</p>
+      <a class="rl-btn rl-animate rl-d3" href="#" data-modal-open>
+        See If I Qualify
+        <img src="assets/arrow.svg" alt="">
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="rl-footer">
+    <a class="rl-footer-brand" href="#">
+      <!-- [IMG logo-footer] -->
+      <img src="assets/logo-mark.png" alt="Elite Roofing logo">
+      <span>Elite Roofing</span>
+    </a>
+    <div class="rl-footer-cols">
+      <div class="rl-footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="rl-footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Roof Replacement</a></li>
+          <li><a href="#">Maintenance &amp; Repair</a></li>
+          <li><a href="#">Water Proofing</a></li>
+        </ul>
+      </div>
+      <div class="rl-footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">License</a></li>
+        </ul>
+      </div>
+      <div class="rl-footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:seanwelsh1920@gmail.com">seanwelsh1920@gmail.com</a></li>
+          <li><a href="tel:+447526332345">+44 7526 332345</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LEAD MODAL ================= -->
+  <div class="rl-modal-overlay" id="rlModalOverlay">
+    <div class="rl-modal" id="rlModal" role="dialog" aria-modal="true" aria-labelledby="rlModalTitle">
+      <button class="rl-modal-close" id="rlModalClose" aria-label="Close">&times;</button>
+
+      <p class="rl-modal-eyebrow">FREE ROOFING GUIDE</p>
+      <h3 id="rlModalTitle">Get Your Free Roof Guide &amp; Quote</h3>
+      <p class="rl-modal-sub">Tell us a little about your property and we'll send your free guide plus a no-obligation quote &mdash; usually within 24 hours.</p>
+
+      <!-- Static demo form: wire the submit handler below to your CRM / email service (e.g. Formspree, Zapier, EmailJS) to receive live leads. -->
+      <form class="rl-modal-form" id="rlModalForm">
+        <div class="rl-field">
+          <label for="rlName">Full name</label>
+          <input type="text" id="rlName" name="name" placeholder="John Smith" required>
+        </div>
+        <div class="rl-field">
+          <label for="rlPhone">Phone number</label>
+          <input type="tel" id="rlPhone" name="phone" placeholder="07xxx xxxxxx" required>
+        </div>
+        <div class="rl-field">
+          <label for="rlEmail">Email address</label>
+          <input type="email" id="rlEmail" name="email" placeholder="you@example.com">
+        </div>
+        <div class="rl-field">
+          <label for="rlPostcode">Postcode</label>
+          <input type="text" id="rlPostcode" name="postcode" placeholder="M1 1AE">
+        </div>
+        <button type="submit" class="rl-btn">
+          Send My Free Guide
+          <img src="assets/arrow.svg" alt="">
+        </button>
+        <div class="rl-modal-trust">
+          <span>Fully insured</span>
+          <span>20-year guarantee</span>
+          <span>No obligation</span>
+        </div>
+      </form>
+
+      <div class="rl-modal-success" id="rlModalSuccess">
+        <div class="rl-modal-success-icon">&#10003;</div>
+        <h3>Thanks &mdash; you're all set!</h3>
+        <p class="rl-modal-sub">Your free guide request has been received. A member of the Elite Roofing team will call you within 24 hours.</p>
+      </div>
+
+      <p class="rl-modal-call">Prefer to talk now? Call <a href="tel:+447526332345">+44 7526 332345</a></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  /* Entrance animations */
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rl-animate').forEach(function (el) { observer.observe(el); });
+
+  /* Mobile nav toggle */
+  var nav = document.getElementById('rlNav');
+  var toggle = document.getElementById('rlNavToggle');
+  if (nav && toggle) {
+    toggle.addEventListener('click', function () {
+      nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-label', nav.classList.contains('is-open') ? 'Close menu' : 'Open menu');
+    });
+  }
+
+  /* Process — scroll-scrubbed video + progress fill, sticky UI */
+  var wrap = document.getElementById('rlProcessScroll');
+  var video = document.getElementById('rlProcessVideo');
+  var progress = document.getElementById('rlProgress');
+  if (wrap && video && progress) {
+    var segs = progress.querySelectorAll('span');
+    var targetP = 0;   // where the scroll says we should be (0..1)
+    var currentP = 0;  // eased playhead position
+    var duration = 0;
+    var lastSetTime = -1;
+    var STEPS = [
+      { title: 'Tear-Off & Deck',        text: 'Week 1 - Old shingles and damaged decking come off first.' },
+      { title: 'Underlayment & Shingles', text: 'Week 2 - Ice barrier and underlayment go down, then the new shingles go on.' },
+      { title: 'Flashing & Sealing',      text: 'Week 3 - Flashing, ridge vents, and every edge get sealed watertight.' },
+      { title: 'Inspection & Cleanup',    text: 'Week 4 - Final walkthrough, full cleanup, and your written warranty in hand.' }
+    ];
+    var stepTitle = document.getElementById('rlStepTitle');
+    var stepText = document.getElementById('rlStepText');
+    var panel = document.querySelector('.rl-process-panel');
+    var stepIdx = 0;
+    var swapT = null;
+
+    video.addEventListener('loadedmetadata', function () {
+      duration = video.duration;
+      video.pause();
+    });
+    /* nudge decoding pipelines that wait for a play() before allowing seeks */
+    var primed = false;
+    function prime() {
+      if (primed) return;
+      primed = true;
+      var p = video.play();
+      if (p && p.then) { p.then(function () { video.pause(); }).catch(function () {}); }
+    }
+    window.addEventListener('touchstart', prime, { once: true, passive: true });
+    window.addEventListener('scroll', prime, { once: true, passive: true });
+
+    function readScroll() {
+      var rect = wrap.getBoundingClientRect();
+      var total = wrap.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      var p = -rect.top / total;
+      targetP = Math.max(0, Math.min(1, p));
+    }
+    window.addEventListener('scroll', readScroll, { passive: true });
+    window.addEventListener('resize', readScroll, { passive: true });
+    readScroll();
+
+    /* ONE shared timeline: the eased value drives BOTH the video time and
+       the progress segments, so they stay frame-locked in both directions */
+    (function tick() {
+      currentP += (targetP - currentP) * 0.14;
+      if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
+
+      /* video follows the timeline (forward and reverse) */
+      if (duration && video.readyState >= 2) {
+        var t = currentP * (duration - 0.05);
+        if (Math.abs(t - lastSetTime) > 1 / 60) {
+          video.currentTime = t;
+          lastSetTime = t;
+        }
+      }
+
+      /* progress bar follows the SAME timeline */
+      var n = Math.round(currentP * segs.length);
+      for (var i = 0; i < segs.length; i++) {
+        segs[i].classList.toggle('is-active', i < n);
+      }
+
+      /* step copy follows the SAME timeline: quarters = Week 1..4 */
+      var idx = Math.max(0, Math.min(STEPS.length - 1, Math.floor(currentP * STEPS.length)));
+      if (idx !== stepIdx) {
+        stepIdx = idx;
+        panel.classList.add('rl-step-swap');
+        clearTimeout(swapT);
+        swapT = setTimeout(function () {
+          stepTitle.textContent = STEPS[stepIdx].title;
+          stepText.textContent = STEPS[stepIdx].text;
+          panel.classList.remove('rl-step-swap');
+        }, 200);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  /* Testimonials marquee — duplicate the card set for a seamless loop */
+  var track = document.getElementById('rlMarqueeTrack');
+  if (track) {
+    track.innerHTML += track.innerHTML;
+  }
+
+  /* Lead modal — "Get My Free Guide" popup, opens from any [data-modal-open] trigger */
+  var overlay = document.getElementById('rlModalOverlay');
+  var modal = document.getElementById('rlModal');
+  var modalClose = document.getElementById('rlModalClose');
+  var modalForm = document.getElementById('rlModalForm');
+  var modalSuccess = document.getElementById('rlModalSuccess');
+  var triggers = document.querySelectorAll('[data-modal-open]');
+  var lastFocused = null;
+
+  function openModal(e) {
+    if (e) e.preventDefault();
+    if (!overlay) return;
+    lastFocused = document.activeElement;
+    overlay.classList.add('is-open');
+    document.body.classList.add('rl-modal-lock');
+    setTimeout(function () {
+      var firstField = modal.querySelector('input');
+      if (firstField) firstField.focus();
+    }, 260);
+  }
+
+  function closeModal() {
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('rl-modal-lock');
+    if (lastFocused) lastFocused.focus();
+    /* reset to the form view after the close transition finishes */
+    setTimeout(function () {
+      modal.classList.remove('is-submitted');
+      if (modalForm) modalForm.style.display = '';
+      if (modalSuccess) modalSuccess.classList.remove('is-visible');
+      if (modalForm) modalForm.reset();
+    }, 300);
+  }
+
+  triggers.forEach(function (t) { t.addEventListener('click', openModal); });
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) closeModal();
+  });
+
+  if (modalForm) {
+    modalForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      /* Static demo: swap in the success state. Replace this block with a real
+         submit (fetch to your CRM/email service) once the backend is wired up. */
+      modal.classList.add('is-submitted');
+      modalForm.style.display = 'none';
+      if (modalSuccess) modalSuccess.classList.add('is-visible');
+    });
+  }
+})();
+</script>
