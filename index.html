@@ -20,10 +20,14 @@
 ============================================================ -->
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Istok+Web:wght@400;700&family=Noto+Sans+Thai:wght@400&display=swap" rel="stylesheet">
 
+<style>
+html, body { margin: 0; padding: 0; background: #110000; }
+</style>
 <style>
 .rl-page, .rl-page *, .rl-page *::before, .rl-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -154,7 +158,7 @@
   z-index: 20;
 }
 .rl-brand { display: inline-flex; align-items: center; gap: 9px; }
-.rl-brand img { width: auto; height: 34px; }
+.rl-brand img { width: auto; height: 24px; }
 .rl-brand span {
   font-family: 'Noto Sans Thai', var(--font-body);
   font-size: 22px;
@@ -436,9 +440,16 @@
 .rl-tcard-top p { font-size: 24px; letter-spacing: -0.04em; line-height: normal; color: var(--c-muted); }
 .rl-tcard-who { display: flex; align-items: center; gap: 17px; }
 .rl-tcard-who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.rl-tcard-avatar {
+  width: 48px; height: 48px; flex: none; border-radius: 50%;
+  background: var(--c-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 600; letter-spacing: 0;
+}
 .rl-tcard-name { display: flex; flex-direction: column; gap: 8px; }
 .rl-tcard-name strong { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
 .rl-tcard-name span { font-size: 16px; letter-spacing: -0.04em; color: var(--c-muted); line-height: normal; }
+.rl-tcard-name .rl-tcard-stars { color: var(--c-primary); font-size: 14px; letter-spacing: 2px; }
 
 /* ============================================================
    FINANCING
@@ -481,7 +492,7 @@
   .rl-footer { flex-direction: row; gap: clamp(80px, 12vw, 172px); padding-left: 60px; padding-right: 60px; }
 }
 .rl-footer-brand { display: inline-flex; align-items: center; gap: 10px; }
-.rl-footer-brand img { width: auto; height: 44px; }
+.rl-footer-brand img { width: auto; height: 30px; }
 .rl-footer-brand span { font-family: 'Noto Sans Thai', var(--font-body); font-size: 32px; color: #fff; line-height: 1.2; }
 .rl-footer-cols {
   display: grid;
@@ -794,46 +805,75 @@ body.rl-modal-lock { overflow: hidden; }
   </section>
   <div class="rl-marquee">
     <div class="rl-marquee-track" id="rlMarqueeTrack">
-      <!-- group 1 -->
+      <!-- group 1 — real Google reviews for Elite Roofing & Property Maintenance -->
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Roof Leak Repair</h3>
+          <p>"These smashing set of lads patched up a pretty bad leak in my roof with no hassle, they were efficient, quick at the task of finding the issue and very professional! I highly recommend!!!"</p>
+        </div>
+        <div class="rl-tcard-who">
+          <div class="rl-tcard-avatar">H</div>
+          <div class="rl-tcard-name"><strong>Harley Walker</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 10 months ago</span></div>
+        </div>
+      </div>
       <div class="rl-tcard">
         <div class="rl-tcard-top">
           <h3>Full Re-Roof</h3>
-          <p>"They finished in two days and cleaned up everything after. I didn't expect that."</p>
+          <p>"Elite came out to complete a re-roof on my property after I had noticed damp. I had no idea about the whole process but Sean and Mike both took the time to talk me through it&hellip;"</p>
         </div>
         <div class="rl-tcard-who">
-          <!-- [IMG avatar] -->
-          <img src="assets/avatar-dana.jpg" alt="Dana M.">
-          <div class="rl-tcard-name"><strong>Dana M.</strong><span>Stockport, Manchester</span></div>
+          <div class="rl-tcard-avatar">F</div>
+          <div class="rl-tcard-name"><strong>Frankie Hartley</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 6 months ago</span></div>
         </div>
       </div>
       <div class="rl-tcard">
         <div class="rl-tcard-top">
-          <h3>Insurance Claim</h3>
-          <p>"The quote was the same number from start to finish. No surprises on the final bill."</p>
+          <h3>Reliable &amp; Reasonably Priced</h3>
+          <p>"Sean and team worked hard on our roof, they are reliable and reasonably priced. Finished job looks professional so much so some neighbours want the same work applying to their houses."</p>
         </div>
         <div class="rl-tcard-who">
-          <img src="assets/avatar-ray.jpg" alt="Ray T.">
-          <div class="rl-tcard-name"><strong>Ray T.</strong><span>Salford, Manchester</span></div>
+          <div class="rl-tcard-avatar">C</div>
+          <div class="rl-tcard-name"><strong>Chrezzy 02</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 5 months ago</span></div>
         </div>
       </div>
       <div class="rl-tcard">
         <div class="rl-tcard-top">
-          <h3>Storm Damage Repair</h3>
-          <p>"They walked me through every photo before we signed anything. Easiest decision I've made on the house."</p>
+          <h3>Fast &amp; Friendly Service</h3>
+          <p>"Couldn't be happier with the service I received. They got back to me really quickly and quoted me a great price. The job was completed fast and without complication. Friendly, fast, reliable service 10/10."</p>
         </div>
         <div class="rl-tcard-who">
-          <img src="assets/avatar-priya.jpg" alt="Priya K.">
-          <div class="rl-tcard-name"><strong>Priya K.</strong><span>Bolton, Greater Manchester</span></div>
+          <div class="rl-tcard-avatar">S</div>
+          <div class="rl-tcard-name"><strong>Sophie W</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 10 months ago</span></div>
         </div>
       </div>
       <div class="rl-tcard">
         <div class="rl-tcard-top">
-          <h3>New Construction</h3>
-          <p>"Straight answers from the first call to the last shingle. Exactly what they promised, on time."</p>
+          <h3>Clean, Tidy &amp; On Time</h3>
+          <p>"Arrived on time, cracked on, Sean explained and backed up with photos. Worked cleanly and tidily. Kept us informed throughout the process. Good job. Reasonably priced."</p>
         </div>
         <div class="rl-tcard-who">
-          <img src="assets/avatar-jake.jpg" alt="Jake H.">
-          <div class="rl-tcard-name"><strong>Jake H.</strong><span>Oldham, Greater Manchester</span></div>
+          <div class="rl-tcard-avatar">C</div>
+          <div class="rl-tcard-name"><strong>Chris Page</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 9 months ago</span></div>
+        </div>
+      </div>
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Professional From Day One</h3>
+          <p>"Really professional job, Sean the owner made me feel at ease before he started the work, he showed his professionalism from day 1, completed the job on time for a fair price, highly recommend."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <div class="rl-tcard-avatar">G</div>
+          <div class="rl-tcard-name"><strong>Gjji Aag</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 10 months ago</span></div>
+        </div>
+      </div>
+      <div class="rl-tcard">
+        <div class="rl-tcard-top">
+          <h3>Great Communication</h3>
+          <p>"The lads worked on my roof, very good job done, very satisfied and very good communication."</p>
+        </div>
+        <div class="rl-tcard-who">
+          <div class="rl-tcard-avatar">M</div>
+          <div class="rl-tcard-name"><strong>Marc Giles</strong><span class="rl-tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Google review &middot; 10 months ago</span></div>
         </div>
       </div>
     </div>
