@@ -665,6 +665,132 @@ body.rl-modal-lock { overflow: hidden; }
 }
 
 /* ============================================================
+   CHAT WIDGET — on-site assistant so enquiries never go cold
+============================================================ */
+.rl-chat { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.rl-chat-launcher {
+  width: 60px; height: 60px; border-radius: 50%; flex: none;
+  background: var(--c-primary); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(252,62,1,0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+.rl-chat-launcher img { width: 30px; height: 30px; object-fit: contain; }
+.rl-chat-launcher:hover { transform: scale(1.06); box-shadow: 0 14px 36px rgba(252,62,1,0.55); }
+.rl-chat-launcher::before {
+  content: '';
+  position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid var(--c-primary);
+  opacity: 0.6;
+  animation: rl-chat-pulse 2.4s ease-out infinite;
+}
+.rl-chat.is-open .rl-chat-launcher::before { animation: none; opacity: 0; }
+@keyframes rl-chat-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.rl-chat-launcher .rl-chat-badge {
+  position: absolute; top: -2px; right: -2px; width: 16px; height: 16px;
+  border-radius: 50%; background: #fff; border: 2px solid var(--c-dark);
+  display: flex; align-items: center; justify-content: center;
+}
+.rl-chat-launcher .rl-chat-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--c-primary); }
+.rl-chat.is-open .rl-chat-badge { display: none; }
+
+.rl-chat-panel {
+  width: min(360px, calc(100vw - 40px));
+  height: min(520px, calc(100vh - 120px));
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  transform: scale(0.92) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease;
+}
+.rl-chat.is-open .rl-chat-panel { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+
+.rl-chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--c-border); flex: none; }
+.rl-chat-header-info { display: flex; align-items: center; gap: 12px; }
+.rl-chat-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.rl-chat-avatar img { width: 24px; height: 24px; object-fit: contain; }
+.rl-chat-name { font-size: 14.5px; font-weight: 600; color: #fff; }
+.rl-chat-status { font-size: 12px; color: var(--c-dim); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.rl-chat-dot { width: 7px; height: 7px; border-radius: 50%; background: #3ecf5e; flex: none; }
+.rl-chat-close {
+  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: transparent; border: 1px solid var(--c-border); color: #fff;
+  font-size: 18px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.rl-chat-close:hover { background: var(--c-primary); border-color: var(--c-primary); transform: rotate(90deg); }
+
+.rl-chat-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.rl-chat-msg { display: flex; }
+.rl-chat-msg.is-bot { justify-content: flex-start; }
+.rl-chat-msg.is-user { justify-content: flex-end; }
+.rl-chat-bubble {
+  max-width: 82%; padding: 11px 14px; font-size: 14px; line-height: 1.5;
+  opacity: 0; transform: translateY(8px);
+  animation: rl-chat-in 0.3s ease forwards;
+}
+@keyframes rl-chat-in { to { opacity: 1; transform: translateY(0); } }
+.rl-chat-msg.is-bot .rl-chat-bubble { background: #1f1f1f; border: 1px solid var(--c-border); color: #fff; border-radius: 4px 12px 12px 12px; }
+.rl-chat-msg.is-user .rl-chat-bubble { background: var(--c-primary); color: #fff; border-radius: 12px 4px 12px 12px; }
+.rl-chat-bubble a, .rl-chat-bubble button.rl-chat-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  background: transparent; border: none; padding: 0; cursor: pointer;
+  color: var(--c-primary); font-weight: 600; font-size: 13.5px;
+  font-family: var(--font-body); text-decoration: underline; text-underline-offset: 3px;
+}
+.rl-chat-typing { display: flex; gap: 4px; padding: 13px 14px; }
+.rl-chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--c-dim); animation: rl-chat-bounce 1.1s ease-in-out infinite; }
+.rl-chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+.rl-chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes rl-chat-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.rl-chat-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; flex: none; }
+.rl-chat-quick button {
+  background: transparent; border: 1px solid var(--c-border); color: #fff;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  padding: 8px 12px; border-radius: 20px; cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.rl-chat-quick button:hover { border-color: var(--c-primary); background: var(--c-primary); color: #fff; }
+
+.rl-chat-input-row { display: flex; align-items: center; gap: 10px; padding: 14px; border-top: 1px solid var(--c-border); flex: none; }
+.rl-chat-input-row input {
+  flex: 1; height: 42px; padding: 0 14px; background: #110000; border: 1px solid var(--c-border);
+  border-radius: 6px; color: #fff; font-family: var(--font-body); font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+.rl-chat-input-row input::placeholder { color: #6b6b6b; }
+.rl-chat-input-row input:focus { outline: none; border-color: var(--c-primary); }
+.rl-chat-send {
+  width: 42px; height: 42px; flex: none; border-radius: 50%; border: none;
+  background: var(--c-primary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.rl-chat-send:hover { background: var(--c-primary-hover); transform: scale(1.05); }
+.rl-chat-send svg { width: 18px; height: 18px; }
+
+@media (max-width: 480px) {
+  .rl-chat { right: 14px; bottom: 14px; }
+  .rl-chat-panel { width: calc(100vw - 28px); }
+}
+
+/* ============================================================
    MOBILE NAV
 ============================================================ */
 @media (max-width: 900px) {
@@ -1011,7 +1137,7 @@ body.rl-modal-lock { overflow: hidden; }
 
       <p class="rl-modal-eyebrow">FREE ROOFING GUIDE</p>
       <h3 id="rlModalTitle">Get Your Free Roof Guide &amp; Quote</h3>
-      <p class="rl-modal-sub">Two quick steps and we'll send your free guide plus a no-obligation quote &mdash; usually within 24 hours.</p>
+      <p class="rl-modal-sub">Two quick steps and we'll send your free guide plus a no-obligation quote, usually within 24 hours.</p>
 
       <div class="rl-modal-steps" id="rlModalSteps">
         <div class="rl-modal-step is-active" data-step="1">
@@ -1061,7 +1187,7 @@ body.rl-modal-lock { overflow: hidden; }
             <div class="rl-modal-chips">
               <div class="rl-modal-chip">
                 <input type="radio" id="rlUrgencyNow" name="urgency" value="urgent" required>
-                <label for="rlUrgencyNow">It's urgent &mdash; leak or storm damage</label>
+                <label for="rlUrgencyNow">It's urgent, leak or storm damage</label>
               </div>
               <div class="rl-modal-chip">
                 <input type="radio" id="rlUrgencyMonth" name="urgency" value="this_month">
@@ -1091,12 +1217,50 @@ body.rl-modal-lock { overflow: hidden; }
 
       <div class="rl-modal-success" id="rlModalSuccess">
         <div class="rl-modal-success-icon">&#10003;</div>
-        <h3>Thanks &mdash; you're all set!</h3>
+        <h3>Thanks, you're all set!</h3>
         <p class="rl-modal-sub">Your free guide request has been received. A member of the Elite Roofing team will call you within 24 hours.</p>
       </div>
 
       <p class="rl-modal-call">Prefer to talk now? Call <a href="tel:+447526332345">+44 7526 332345</a></p>
     </div>
+  </div>
+
+  <!-- ================= CHAT WIDGET ================= -->
+  <div class="rl-chat" id="rlChat">
+    <div class="rl-chat-panel" id="rlChatPanel" role="dialog" aria-label="Elite Roofing chat assistant">
+      <div class="rl-chat-header">
+        <div class="rl-chat-header-info">
+          <span class="rl-chat-avatar"><img src="assets/logo-mark.png" alt="Elite Roofing"></span>
+          <div>
+            <p class="rl-chat-name">Elite Roofing Assistant</p>
+            <p class="rl-chat-status"><span class="rl-chat-dot"></span>Online now</p>
+          </div>
+        </div>
+        <button class="rl-chat-close" id="rlChatClose" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="rl-chat-body" id="rlChatBody"></div>
+
+      <div class="rl-chat-quick" id="rlChatQuick">
+        <button type="button" data-q="services">Services offered</button>
+        <button type="button" data-q="guarantee">Guarantee</button>
+        <button type="button" data-q="area">Do you cover my area?</button>
+        <button type="button" data-q="leak">I have a leak</button>
+        <button type="button" data-q="quote">Get a quote</button>
+      </div>
+
+      <form class="rl-chat-input-row" id="rlChatForm">
+        <input type="text" id="rlChatInput" placeholder="Ask a question" autocomplete="off">
+        <button type="submit" class="rl-chat-send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="#fff"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button class="rl-chat-launcher" id="rlChatLauncher" aria-label="Open chat">
+      <img src="assets/logo-mark.png" alt="">
+      <span class="rl-chat-badge" id="rlChatBadge"><span></span></span>
+    </button>
   </div>
 
 </div>
@@ -1319,11 +1483,166 @@ body.rl-modal-lock { overflow: hidden; }
       /* Static demo: swap in the success state. Replace this block with a real
          submit (fetch to your CRM/email service) once the backend is wired up.
          The "urgency" radio value (urgent / this_month / exploring) is the
-         ready-made lead-scoring signal — sort/notify on that field first. */
+         ready-made lead-scoring signal, sort or notify on that field first. */
       modal.classList.add('is-submitted');
       modalForm.style.display = 'none';
       if (modalSuccess) modalSuccess.classList.add('is-visible');
     });
   }
+
+  /* Chat widget — a lightweight on-site assistant so a question at 11pm
+     does not turn into a lost lead. This is a scripted keyword responder,
+     not a connected AI, so answers come from the topic map below. Wire it
+     to a real assistant API later by replacing answerFor() with a fetch
+     call and keeping the same render functions. */
+  var chat = document.getElementById('rlChat');
+  var chatLauncher = document.getElementById('rlChatLauncher');
+  var chatClose = document.getElementById('rlChatClose');
+  var chatBody = document.getElementById('rlChatBody');
+  var chatQuick = document.getElementById('rlChatQuick');
+  var chatForm = document.getElementById('rlChatForm');
+  var chatInput = document.getElementById('rlChatInput');
+  var chatBadge = document.getElementById('rlChatBadge');
+  var chatStarted = false;
+
+  var CHAT_TOPICS = {
+    services: {
+      label: 'Services offered',
+      reply: "We cover new roofs, roof repairs, flat roofs, guttering, dry verge systems, leadwork, fascias and soffits, and chimney work.",
+      cta: 'quote'
+    },
+    guarantee: {
+      label: 'Guarantee',
+      reply: "Every new roof comes with a 20 year guarantee, and we're fully insured on every job we do.",
+      cta: 'quote'
+    },
+    area: {
+      label: 'Do you cover my area?',
+      reply: "We proudly serve Manchester and the North West. Pop your postcode in the quote form and the team will confirm straight away.",
+      cta: 'quote'
+    },
+    leak: {
+      label: 'I have a leak',
+      reply: "Sorry to hear that. A leak is best sorted quickly, so it's fastest to call the team directly rather than wait on chat.",
+      cta: 'call'
+    },
+    quote: {
+      label: 'Get a quote',
+      reply: "Happy to help. The quickest way is the free guide form, it takes under a minute and the team will follow up within 24 hours.",
+      cta: 'quote'
+    },
+    fallback: {
+      label: '',
+      reply: "Good question. Let me get Sean or the team to answer that one personally. Leave your details and someone will call you back.",
+      cta: 'quote'
+    }
+  };
+
+  function chatCtaButton(cta) {
+    if (cta === 'call') return '<button type="button" class="rl-chat-link" data-cta="call">Call +44 7526 332345</button>';
+    if (cta === 'quote') return '<button type="button" class="rl-chat-link" data-cta="quote">Open the free guide form</button>';
+    return '';
+  }
+
+  function addBubble(text, who, cta) {
+    var row = document.createElement('div');
+    row.className = 'rl-chat-msg is-' + who;
+    var bubble = document.createElement('div');
+    bubble.className = 'rl-chat-bubble';
+    bubble.innerHTML = text + (cta ? chatCtaButton(cta) : '');
+    row.appendChild(bubble);
+    chatBody.appendChild(row);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    var ctaBtn = bubble.querySelector('.rl-chat-link');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function () {
+        var kind = ctaBtn.getAttribute('data-cta');
+        if (kind === 'quote') openModal();
+        if (kind === 'call') window.location.href = 'tel:+447526332345';
+      });
+    }
+  }
+
+  function showTyping(callback) {
+    var row = document.createElement('div');
+    row.className = 'rl-chat-msg is-bot';
+    row.innerHTML = '<div class="rl-chat-bubble rl-chat-typing"><span></span><span></span><span></span></div>';
+    chatBody.appendChild(row);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    setTimeout(function () {
+      row.remove();
+      callback();
+    }, 650);
+  }
+
+  function answerFor(text) {
+    var t = text.toLowerCase();
+    if (/leak|emergency|urgent|storm|damage|burst/.test(t)) return CHAT_TOPICS.leak;
+    if (/guarantee|warranty|insur/.test(t)) return CHAT_TOPICS.guarantee;
+    if (/area|cover|postcode|manchester|location|north west/.test(t)) return CHAT_TOPICS.area;
+    if (/service|repair|replace|flat roof|gutter|chimney|fascia|soffit|maintenance/.test(t)) return CHAT_TOPICS.services;
+    if (/quote|price|cost|estimate|guide|how much/.test(t)) return CHAT_TOPICS.quote;
+    return CHAT_TOPICS.fallback;
+  }
+
+  function askTopic(key, userLabel) {
+    if (userLabel) addBubble(userLabel, 'user');
+    showTyping(function () {
+      var topic = CHAT_TOPICS[key] || CHAT_TOPICS.fallback;
+      addBubble(topic.reply, 'bot', topic.cta);
+    });
+  }
+
+  function startChat() {
+    if (chatStarted) return;
+    chatStarted = true;
+    addBubble("Hi there. I'm the Elite Roofing assistant. Ask me a question, or tap one below to get started.", 'bot');
+  }
+
+  function openChat() {
+    chat.classList.add('is-open');
+    if (chatBadge) chatBadge.style.display = 'none';
+    startChat();
+    setTimeout(function () { if (chatInput) chatInput.focus(); }, 300);
+  }
+
+  function closeChat() {
+    chat.classList.remove('is-open');
+  }
+
+  if (chatLauncher) {
+    chatLauncher.addEventListener('click', function () {
+      if (chat.classList.contains('is-open')) closeChat(); else openChat();
+    });
+  }
+  if (chatClose) chatClose.addEventListener('click', closeChat);
+
+  if (chatQuick) {
+    chatQuick.querySelectorAll('button[data-q]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-q');
+        askTopic(key, btn.textContent);
+      });
+    });
+  }
+
+  if (chatForm) {
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      addBubble(val, 'user');
+      showTyping(function () {
+        var topic = answerFor(val);
+        addBubble(topic.reply, 'bot', topic.cta);
+      });
+    });
+  }
+
+  /* pop out on its own shortly after the page loads, closable by the visitor */
+  setTimeout(function () {
+    if (chat && !chat.classList.contains('is-open')) openChat();
+  }, 1800);
 })();
 </script>
