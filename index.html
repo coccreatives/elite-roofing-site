@@ -51,7 +51,8 @@ html, body { margin: 0; padding: 0; background: #110000; }
   line-height: 1.54;
 }
 @media (min-width: 768px)  { .rl-page { --pad-h: 40px; --pad-v: 88px; } }
-@media (min-width: 1024px) { .rl-page { --pad-h: 81px; --pad-v: 120px; } }
+@media (min-width: 1024px) { .rl-page { --pad-v: 120px; } }
+@media (min-width: 1440px) { .rl-page { --pad-h: 81px; } }
 
 .rl-page img { max-width: 100%; }
 .rl-page a { text-decoration: none; color: inherit; }
@@ -282,11 +283,15 @@ html, body { margin: 0; padding: 0; background: #110000; }
 .rl-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  text-align: center;
   gap: 40px 24px;
   padding: 60px var(--pad-h);
+  max-width: 1100px;
+  margin: 0 auto;
 }
 @media (min-width: 768px) { .rl-stats { grid-template-columns: repeat(4, 1fr); } }
-.rl-stat { display: flex; flex-direction: column; gap: 16px; }
+.rl-stat { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .rl-stat-num { font-weight: 600; font-size: clamp(32px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.04em; }
 .rl-stat-label { font-family: var(--font-eyebrow); font-size: 14px; color: #fff; }
 
@@ -362,7 +367,7 @@ html, body { margin: 0; padding: 0; background: #110000; }
   .rl-service-card { border-bottom: none; border-right: 1px solid var(--c-border); padding-bottom: 0; }
   .rl-service-card:last-child { border-right: none; }
 }
-.rl-service-img { width: min(100%, 340px); aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rl-service-img { width: min(60%, 220px); aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .rl-service-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s ease; }
 .rl-service-card:hover .rl-service-img img { transform: translateY(-6px) scale(1.02); }
 .rl-service-card h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; width: 100%; }
@@ -416,9 +421,8 @@ html, body { margin: 0; padding: 0; background: #110000; }
 .rl-marquee-track {
   display: flex;
   width: max-content;
-  animation: rl-marquee 45s linear infinite;
+  animation: rl-marquee 18s linear infinite;
 }
-.rl-marquee:hover .rl-marquee-track { animation-play-state: paused; }
 @keyframes rl-marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -513,7 +517,7 @@ html, body { margin: 0; padding: 0; background: #110000; }
 .rl-footer-col a:hover { color: #fff; }
 
 /* ============================================================
-   LEAD MODAL — "Get My Free Guide" popup
+   LEAD MODAL — "Get My Free Guide" popup (white card, 2-step qualifier)
 ============================================================ */
 .rl-modal-overlay {
   position: fixed;
@@ -532,13 +536,13 @@ html, body { margin: 0; padding: 0; background: #110000; }
 .rl-modal-overlay.is-open { opacity: 1; pointer-events: auto; }
 .rl-modal {
   position: relative;
-  width: min(460px, 100%);
+  width: min(560px, 100%);
   max-height: calc(100vh - 48px);
   overflow-y: auto;
-  background: var(--c-card);
-  border: 1px solid var(--c-border);
+  background: #fff;
   border-radius: 8px;
-  padding: 40px 32px;
+  padding: 44px 40px;
+  color: var(--c-dark);
   transform: translateY(18px) scale(0.98);
   transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
   box-shadow: 0 30px 90px rgba(0,0,0,0.55);
@@ -554,41 +558,95 @@ html, body { margin: 0; padding: 0; background: #110000; }
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid var(--c-border);
-  color: #fff;
+  border: 1px solid #ddd;
+  color: var(--c-dark);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
   border-radius: 50%;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
 }
-.rl-modal-close:hover { background: var(--c-primary); border-color: var(--c-primary); transform: rotate(90deg); }
+.rl-modal-close:hover { background: var(--c-primary); border-color: var(--c-primary); color: #fff; transform: rotate(90deg); }
 .rl-modal-eyebrow { font-family: var(--font-eyebrow); font-size: 13px; letter-spacing: 0.04em; color: var(--c-primary); margin: 0 0 12px; }
-.rl-modal h3 { font-weight: 600; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.03em; color: #fff; margin: 0 0 12px; padding-right: 24px; }
-.rl-modal-sub { font-size: 15px; color: var(--c-muted); line-height: 1.5; margin: 0 0 28px; }
+.rl-modal h3 { font-weight: 600; font-size: clamp(22px, 2.8vw, 28px); line-height: 1.15; letter-spacing: -0.03em; color: var(--c-dark); margin: 0 0 10px; padding-right: 24px; }
+.rl-modal-sub { font-size: 15px; color: #6a6a6a; line-height: 1.5; margin: 0 0 28px; }
+
+/* Step indicator */
+.rl-modal-steps { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+.rl-modal-step { display: flex; align-items: center; gap: 10px; }
+.rl-modal-step-dot {
+  width: 28px; height: 28px; flex: none; border-radius: 50%;
+  border: 2px solid #ddd; color: #999;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.rl-modal-step-label { font-size: 13px; font-weight: 600; color: #999; transition: color 0.2s ease; }
+.rl-modal-step-line { flex: 1; height: 2px; background: #e5e5e5; margin: 0 4px; }
+.rl-modal-step.is-active .rl-modal-step-dot { border-color: var(--c-primary); color: var(--c-primary); }
+.rl-modal-step.is-active .rl-modal-step-label { color: var(--c-dark); }
+.rl-modal-step.is-done .rl-modal-step-dot { background: var(--c-primary); border-color: var(--c-primary); color: #fff; font-size: 15px; }
+.rl-modal-step.is-done .rl-modal-step-label { color: var(--c-dark); }
+
+.rl-modal-panel { display: none; }
+.rl-modal-panel.is-active { display: block; }
+.rl-modal-row { display: flex; gap: 14px; }
+.rl-modal-row .rl-field { flex: 1; }
 .rl-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-.rl-field label { font-size: 13px; font-weight: 600; color: var(--c-muted); }
+.rl-field label { font-size: 13px; font-weight: 600; color: #555; }
 .rl-field input {
   height: 48px;
   padding: 0 14px;
-  background: #110000;
-  border: 1px solid var(--c-border);
+  background: #f7f7f7;
+  border: 1px solid #e2e2e2;
   border-radius: 6px;
-  color: #fff;
+  color: var(--c-dark);
   font-family: var(--font-body);
   font-size: 15px;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.rl-field input::placeholder { color: #6b6b6b; }
-.rl-field input:focus { outline: none; border-color: var(--c-primary); background: #180a05; }
+.rl-field input::placeholder { color: #a3a3a3; }
+.rl-field input:focus { outline: none; border-color: var(--c-primary); background: #fff; }
+.rl-field input.has-error { border-color: var(--c-primary); background: #fff5f2; }
+
+/* Urgency chip-select */
+.rl-modal-chips { display: flex; flex-direction: column; gap: 10px; }
+.rl-modal-chip { position: relative; }
+.rl-modal-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.rl-modal-chip label {
+  display: block;
+  padding: 13px 16px;
+  border: 1px solid #e2e2e2;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--c-dark);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.rl-modal-chip input:checked + label { border-color: var(--c-primary); background: var(--c-primary); color: #fff; }
+.rl-modal-chip input:focus-visible + label { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+
 .rl-modal-form .rl-btn { width: 100%; margin-top: 8px; }
-.rl-modal-trust { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--c-border); }
-.rl-modal-trust span { font-size: 12.5px; color: var(--c-dim); display: inline-flex; align-items: center; gap: 6px; }
+.rl-modal-actions { display: flex; gap: 12px; margin-top: 8px; }
+.rl-modal-actions .rl-btn { margin-top: 0; }
+.rl-modal-back {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 12px 20px; flex: none;
+  background: transparent; border: 1px solid #ddd; border-radius: 4px;
+  color: var(--c-dark); font-family: var(--font-body); font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.rl-modal-back:hover { background: #f5f5f5; border-color: #ccc; }
+.rl-modal-trust { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #eee; }
+.rl-modal-trust span { font-size: 12.5px; color: #777; display: inline-flex; align-items: center; gap: 6px; }
 .rl-modal-trust span::before { content: '\2713'; color: var(--c-primary); font-weight: 700; }
-.rl-modal-call { margin-top: 18px; font-size: 14px; color: var(--c-muted); text-align: center; }
-.rl-modal-call a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rl-modal-call { margin-top: 18px; font-size: 14px; color: #6a6a6a; text-align: center; }
+.rl-modal-call a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .rl-modal-success { display: none; text-align: center; padding: 12px 0 4px; }
 .rl-modal-success.is-visible { display: block; }
+.rl-modal-success h3 { text-align: center; }
+.rl-modal-success .rl-modal-sub { text-align: center; }
 .rl-modal-success .rl-modal-success-icon {
   width: 56px; height: 56px; margin: 0 auto 20px;
   border-radius: 50%; background: var(--c-primary);
@@ -597,9 +655,14 @@ html, body { margin: 0; padding: 0; background: #110000; }
 }
 .rl-modal.is-submitted > .rl-modal-form,
 .rl-modal.is-submitted > .rl-modal-eyebrow,
+.rl-modal.is-submitted > .rl-modal-steps,
 .rl-modal.is-submitted > h3,
 .rl-modal.is-submitted > .rl-modal-sub { display: none; }
 body.rl-modal-lock { overflow: hidden; }
+@media (max-width: 520px) {
+  .rl-modal-row { flex-direction: column; gap: 0; }
+  .rl-modal-step-label { display: none; }
+}
 
 /* ============================================================
    MOBILE NAV
@@ -948,30 +1011,77 @@ body.rl-modal-lock { overflow: hidden; }
 
       <p class="rl-modal-eyebrow">FREE ROOFING GUIDE</p>
       <h3 id="rlModalTitle">Get Your Free Roof Guide &amp; Quote</h3>
-      <p class="rl-modal-sub">Tell us a little about your property and we'll send your free guide plus a no-obligation quote &mdash; usually within 24 hours.</p>
+      <p class="rl-modal-sub">Two quick steps and we'll send your free guide plus a no-obligation quote &mdash; usually within 24 hours.</p>
+
+      <div class="rl-modal-steps" id="rlModalSteps">
+        <div class="rl-modal-step is-active" data-step="1">
+          <span class="rl-modal-step-dot">1</span>
+          <span class="rl-modal-step-label">Your details</span>
+        </div>
+        <div class="rl-modal-step-line"></div>
+        <div class="rl-modal-step" data-step="2">
+          <span class="rl-modal-step-dot">2</span>
+          <span class="rl-modal-step-label">Project info</span>
+        </div>
+      </div>
 
       <!-- Static demo form: wire the submit handler below to your CRM / email service (e.g. Formspree, Zapier, EmailJS) to receive live leads. -->
       <form class="rl-modal-form" id="rlModalForm">
-        <div class="rl-field">
-          <label for="rlName">Full name</label>
-          <input type="text" id="rlName" name="name" placeholder="John Smith" required>
+
+        <div class="rl-modal-panel is-active" data-panel="1">
+          <div class="rl-modal-row">
+            <div class="rl-field">
+              <label for="rlName">Full name</label>
+              <input type="text" id="rlName" name="name" placeholder="John Smith" required>
+            </div>
+            <div class="rl-field">
+              <label for="rlPhone">Phone number</label>
+              <input type="tel" id="rlPhone" name="phone" placeholder="07xxx xxxxxx" required>
+            </div>
+          </div>
+          <button type="button" class="rl-btn" id="rlModalContinue">
+            Continue
+            <img src="assets/arrow.svg" alt="">
+          </button>
         </div>
-        <div class="rl-field">
-          <label for="rlPhone">Phone number</label>
-          <input type="tel" id="rlPhone" name="phone" placeholder="07xxx xxxxxx" required>
+
+        <div class="rl-modal-panel" data-panel="2">
+          <div class="rl-modal-row">
+            <div class="rl-field">
+              <label for="rlEmail">Email address</label>
+              <input type="email" id="rlEmail" name="email" placeholder="you@example.com">
+            </div>
+            <div class="rl-field">
+              <label for="rlPostcode">Postcode</label>
+              <input type="text" id="rlPostcode" name="postcode" placeholder="M1 1AE" required>
+            </div>
+          </div>
+          <div class="rl-field">
+            <label>How soon do you need this done?</label>
+            <div class="rl-modal-chips">
+              <div class="rl-modal-chip">
+                <input type="radio" id="rlUrgencyNow" name="urgency" value="urgent" required>
+                <label for="rlUrgencyNow">It's urgent &mdash; leak or storm damage</label>
+              </div>
+              <div class="rl-modal-chip">
+                <input type="radio" id="rlUrgencyMonth" name="urgency" value="this_month">
+                <label for="rlUrgencyMonth">Within the next month</label>
+              </div>
+              <div class="rl-modal-chip">
+                <input type="radio" id="rlUrgencyLater" name="urgency" value="exploring">
+                <label for="rlUrgencyLater">Just exploring my options</label>
+              </div>
+            </div>
+          </div>
+          <div class="rl-modal-actions">
+            <button type="button" class="rl-modal-back" id="rlModalBack">Back</button>
+            <button type="submit" class="rl-btn">
+              Send My Free Guide
+              <img src="assets/arrow.svg" alt="">
+            </button>
+          </div>
         </div>
-        <div class="rl-field">
-          <label for="rlEmail">Email address</label>
-          <input type="email" id="rlEmail" name="email" placeholder="you@example.com">
-        </div>
-        <div class="rl-field">
-          <label for="rlPostcode">Postcode</label>
-          <input type="text" id="rlPostcode" name="postcode" placeholder="M1 1AE">
-        </div>
-        <button type="submit" class="rl-btn">
-          Send My Free Guide
-          <img src="assets/arrow.svg" alt="">
-        </button>
+
         <div class="rl-modal-trust">
           <span>Fully insured</span>
           <span>20-year guarantee</span>
@@ -1106,14 +1216,60 @@ body.rl-modal-lock { overflow: hidden; }
     track.innerHTML += track.innerHTML;
   }
 
-  /* Lead modal — "Get My Free Guide" popup, opens from any [data-modal-open] trigger */
+  /* Lead modal — "Get My Free Guide" popup, opens from any [data-modal-open] trigger.
+     Two-step qualifier: step 1 grabs name + phone fast, step 2 asks postcode +
+     urgency so the urgency answer alone tells you which leads to call first. */
   var overlay = document.getElementById('rlModalOverlay');
   var modal = document.getElementById('rlModal');
   var modalClose = document.getElementById('rlModalClose');
   var modalForm = document.getElementById('rlModalForm');
   var modalSuccess = document.getElementById('rlModalSuccess');
+  var modalContinue = document.getElementById('rlModalContinue');
+  var modalBack = document.getElementById('rlModalBack');
+  var modalSteps = document.getElementById('rlModalSteps');
   var triggers = document.querySelectorAll('[data-modal-open]');
+  var panel1 = modal ? modal.querySelector('[data-panel="1"]') : null;
+  var panel2 = modal ? modal.querySelector('[data-panel="2"]') : null;
+  var step1 = modalSteps ? modalSteps.querySelector('[data-step="1"]') : null;
+  var step2 = modalSteps ? modalSteps.querySelector('[data-step="2"]') : null;
   var lastFocused = null;
+
+  function goToStep(n) {
+    if (panel1) panel1.classList.toggle('is-active', n === 1);
+    if (panel2) panel2.classList.toggle('is-active', n === 2);
+    if (step1) {
+      step1.classList.toggle('is-active', n === 1);
+      step1.classList.toggle('is-done', n === 2);
+      var dot1 = step1.querySelector('.rl-modal-step-dot');
+      if (dot1) dot1.innerHTML = n === 2 ? '&#10003;' : '1';
+    }
+    if (step2) { step2.classList.toggle('is-active', n === 2); step2.classList.toggle('is-done', false); }
+    var panel = n === 1 ? panel1 : panel2;
+    var firstField = panel ? panel.querySelector('input') : null;
+    if (firstField) firstField.focus();
+  }
+
+  if (modalContinue) {
+    modalContinue.addEventListener('click', function () {
+      var nameField = document.getElementById('rlName');
+      var phoneField = document.getElementById('rlPhone');
+      var valid = true;
+      [nameField, phoneField].forEach(function (f) {
+        var ok = f && f.value.trim().length > 1;
+        if (f) f.classList.toggle('has-error', !ok);
+        if (!ok) valid = false;
+      });
+      if (valid) goToStep(2);
+    });
+  }
+  if (modalBack) {
+    modalBack.addEventListener('click', function () { goToStep(1); });
+  }
+  /* clear the error highlight as soon as the visitor starts fixing it */
+  ['rlName', 'rlPhone'].forEach(function (id) {
+    var f = document.getElementById(id);
+    if (f) f.addEventListener('input', function () { f.classList.remove('has-error'); });
+  });
 
   function openModal(e) {
     if (e) e.preventDefault();
@@ -1138,6 +1294,11 @@ body.rl-modal-lock { overflow: hidden; }
       if (modalForm) modalForm.style.display = '';
       if (modalSuccess) modalSuccess.classList.remove('is-visible');
       if (modalForm) modalForm.reset();
+      ['rlName', 'rlPhone'].forEach(function (id) {
+        var f = document.getElementById(id);
+        if (f) f.classList.remove('has-error');
+      });
+      goToStep(1);
     }, 300);
   }
 
@@ -1156,7 +1317,9 @@ body.rl-modal-lock { overflow: hidden; }
     modalForm.addEventListener('submit', function (e) {
       e.preventDefault();
       /* Static demo: swap in the success state. Replace this block with a real
-         submit (fetch to your CRM/email service) once the backend is wired up. */
+         submit (fetch to your CRM/email service) once the backend is wired up.
+         The "urgency" radio value (urgent / this_month / exploring) is the
+         ready-made lead-scoring signal — sort/notify on that field first. */
       modal.classList.add('is-submitted');
       modalForm.style.display = 'none';
       if (modalSuccess) modalSuccess.classList.add('is-visible');
